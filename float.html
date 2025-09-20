@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Float outerboxs with Boxes</title>
+    <style>
+        /*
+    The CSS float Property
+The float property is used for positioning and formatting content e.g. let an image float left to the text in a container.
+
+This property can have one of the following values:
+
+left - The element floats to the left of its container
+right - The element floats to the right of its container
+none - Default. The element does not float and is displayed just where it occurs in the text
+inherit - The element inherits the float value of its parent
+Tip: The float property is often used to wrap text around images!
+    */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        .outerbox {
+            border: 2px solid #ccc;
+            padding: 15px;
+            margin-bottom: 40px;
+            min-height: 200px;
+        }
+
+        .box {
+            width: 120px;
+            height: 120px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+        }
+
+        /* Different float values */
+        .left .box {
+            float: left;
+            background: purple;
+        }
+
+        .right .box {
+            float: right;
+            background: steelblue;
+        }
+
+        .none .box {
+            float: none;
+            background: seagreen;
+        }
+
+        /* Inherit demo */
+        .parent {
+            float: left;
+            /* Parent floats to the right */
+            border: 3px dashed teal;
+            padding: 10px;
+            width: 70%;
+            min-height: 150px;
+        }
+
+        .inherit .box {
+            float: inherit;
+            /* Takes parent’s float (right) */
+            background: goldenrod;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <section>
+     <img src="tesing.png" alt="">
+    <h1>this is h1</h1>
+   
+</section> -->
+    <h1>CSS Float Property with Boxes</h1>
+
+    <!-- Float Left -->
+    <div class="outerbox left">
+        <h2>float: left</h2>
+        <div class="box">LEFT</div>
+<P>      
+      This red box floats to the <strong>left</strong>, and text wraps on its right side.
+
+</P>
+    </div>
+
+    <!-- Float Right -->
+    <div class="outerbox right">
+        <h2>float: right</h2>
+        <div class="box">RIGHT</div>
+        This blue box floats to the <strong>right</strong>, and text wraps on its left side.
+    </div>
+
+    <!-- Float None -->
+    <div class="outerbox none">
+        <h2>float: none</h2>
+        <div class="box">NONE</div>
+        This green box does <strong>not float</strong>. It stays in normal flow, with text below it.
+    </div>
+
+    <!-- Float Inherit -->
+    <div class="outerbox inherit">
+        <h2>float: inherit</h2>
+        <div class="parent">
+            <div class="box">INHERIT</div>
+            This gold box uses <strong>float: inherit</strong>.
+            The parent has <code>float: right</code>, so the child copies that and also floats right.
+        </div>
+    </div>
+
+</body>
+
+</html>

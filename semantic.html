@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semantic HTML Example</title>
+</head>
+<body>
+
+    <!-- 
+    What is Semantic HTML?
+
+Semantic HTML means using HTML elements that carry meaning (semantics) about the content they contain.
+
+Instead of just telling the browser how things should look, you also tell what they are.
+
+This improves:
+
+✅ Accessibility (screen readers, assistive tech)
+
+✅ SEO (search engines understand the page better)
+
+✅ Readability (developers can understand the structure easily)
+
+| Tag         | Meaning / Usage Example                                     |
+| ----------- | ----------------------------------------------------------- |
+| `<header>`  | Page or section header                                      |
+| `<nav>`     | Navigation links (menus)                                    |
+| `<main>`    | Main content of the page                                    |
+| `<section>` | A thematic grouping of content                              |
+| `<article>` | Independent, self-contained content (blog post, news, card) |
+| `<aside>`   | Side content (ads, related links)                           |
+| `<footer>`  | Footer of page or section                                   |
+| `<figure>`  | Image or diagram with `<figcaption>`                        |
+| `<time>`    | Machine-readable date/time                                  |
+| `<mark>`    | Highlighted text                                            |
+| `<address>` | Contact info                                                |-->
+  <header>
+    <h1>My Blog</h1>
+    <nav>
+      <a href="intro.html">Home</a> | <a href="boxmodel.html">About</a> | <a href="form2.html">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header>
+        <h2>Why Learn Semantic HTML?</h2>
+        <time datetime="2025-09-10">September 10, 2025</time>
+      </header>
+      <p>Semantic HTML makes your website more accessible and SEO-friendly...</p>
+    </article>
+    <aside>
+      <h3>Related Articles</h3>
+      <ul>
+        <li><a href="#">HTML5 Basics</a></li>
+        <li><a href="#">CSS Box Model</a></li>
+      </ul>
+    </aside>
+    <section>
+        this is about section 
+    </section>
+    <section>
+        this is my education history
+    </section>
+  </main>
+  <p style="background-color: yellow;">Highlighted</p>
+<mark>Highlighted</mark>
+  <figure>
+    <img src="product-image.jpg" alt="Product Image">
+    <figcaption>Product Image Caption</figcaption>
+  </figure>
+
+  <footer>
+    <p>© 2025 My Blog. All rights reserved.</p>
+  </footer>
+</body>
+</html>

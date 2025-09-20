@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .demo-container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .parent {
+      width: 300px;
+      height: 200px;
+      border: 2px dashed gray;
+      background: #f0f8ff;
+      position: static; /* default */
+    }
+
+    .parent-relative {
+      width: 300px;
+      height: 200px;
+      border: 2px dashed gray;
+      background: #f0f8ff;
+      position: relative; /* important difference */
+    }
+
+    .absolute-box {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      background: orange;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+        .static-section{
+            
+            border: 3px solid green;
+            top: 40px;
+            left: 50px;
+            height: 200vh;
+            background-color: yellow;
+        }
+        .relative-parent{
+            position: relative;
+            top: 20px;
+            left: 30px;
+            border: 2px solid black;
+            height: 100vh;
+        }
+.fixedPosition{
+    position: fixed;
+    top: 0;
+    right:0;
+    border: 2px dotted red;
+}
+    </style>
+</head>
+<body>
+    
+        <!-- here position fixed  code-->
+
+    <div class="fixedPosition">
+        <button>contact on Whatsapp</button>
+    </div>
+     <div class="static-section">
+        <h1>this is static position </h1>
+    </div>
+    <div class="relative-parent">
+        <h1>this is relative position </h1>
+    </div>
+
+    <!-- here position absolute  code-->
+  <h1>Position: Absolute Demo</h1>
+  <p>Compare how the orange box is positioned with and without a positioned ancestor.</p>
+
+  <div class="demo-container">
+
+    <!-- Case 1: No Positioned Parent -->
+    <div class="parent">
+      <p><b>Parent (static)</b></p>
+      <div class="absolute-box">Absolute Box</div>
+    </div>
+
+    <!-- Case 2: With Positioned Parent -->
+    <div class="parent-relative">
+      <p><b>Parent (relative)</b></p>
+      <div class="absolute-box">Absolute Box</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

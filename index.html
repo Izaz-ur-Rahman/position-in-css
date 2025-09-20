@@ -1,0 +1,426 @@
+<!--
+CSS Positioning
+CSS positioning is about controlling the placement of elements within a web page.
+
+With CSS positioning, you can override the normal document flow.
+
+The CSS position Property
+The position property specifies the positioning type for an element.
+
+This property can have one of the following values:
+
+static - This is default
+relative
+fixed
+absolute
+sticky
+Elements are then positioned to their final location with the top, bottom, left, and right properties.
+
+CSS position: static
+All HTML elements are positioned static by default.
+
+Static positioned elements are not affected by the top, bottom, left, and right properties.
+
+An element with position: static; is always positioned according to the normal flow of the page:
+
+This <div> element has position: static;
+Here is the CSS that is used:
+
+Example
+div.static {
+  position: static;
+  border: 3px solid #73AD21;
+}
+CSS position: relative
+An element with position: relative; is positioned relative to its normal position in the document flow.
+
+Setting the top, right, bottom, and left properties will cause the element to be adjusted away from its normal position. Other content will not be adjusted to fit into any gap left by the element.
+
+This <div> has position: relative, and is skewed 30 px to the right of its normal position
+Here is the CSS that is used:
+
+Example
+div.relative {
+  position: relative;
+  left: 30px;
+  border: 3px solid #73AD21;
+}
+
+CSS position: fixed
+An element with position: fixed; is positioned relative to the viewport,
+ which means it always stays in the same place even if the page is scrolled. 
+ The top, right, bottom, and left properties are used set the final location
+  of the element.
+
+A fixed element does not leave a gap in the page where it would normally have been located.
+
+This <div> element has position: fixed;
+Notice the fixed element in the lower-right corner of the page. Here is the CSS that is used:
+
+Example
+div.fixed {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 300px;
+  border: 3px solid #73AD21;
+}
+CSS position: absolute
+An element with position: absolute; is positioned relative to the nearest positioned ancestor (with position other than static).
+
+However; if an absolute positioned element has no positioned ancestors, it uses the document body, and moves along with page scrolling.
+
+Note: Absolute positioned elements are removed from the normal document flow, and can overlap other elements.
+
+Here is a simple example:
+
+This <div> element has position: relative;This <div> element has position: absolute;
+Here is the CSS that is used:
+
+Example
+div.relative {
+  position: relative;
+  width: 400px;
+  height: 200px;
+  border: 3px solid green;
+}
+
+div.absolute {
+  position: absolute;
+  top: 80px;
+  right: 0;
+  width: 200px;
+  height: 100px;
+  border: 3px solid red;
+}
+CSS position: sticky
+An element with position: sticky; toggles between a relative and fixed position, depending on the scroll position.
+
+A sticky element is positioned relative until a certain scroll position is reached - then it "sticks" in that place (like position:fixed).
+
+
+Note: You must specify at least one of the top, right, bottom or left properties, for sticky positioning to work.
+
+In this example, when the sticky element reach the top of the page (top: 0), it sticks to this position:
+
+Example
+div.sticky {
+  position: sticky;
+  top: 0;
+  background-color: green;
+  border: 2px solid #4CAF50;
+}
+Positioning Text On an Image
+How to position text on an image:
+
+
+-->
+<!-- <div style="width: 300px; height: 200px; background: lightgray;">
+    <div style="position: absolute; top: 20px; left: 30px; background: orange; padding: 10px;">
+        I'm absolutely positioned
+    </div>
+</div> -->
+<!-- <div style="width: 300px; height: 200px; background: rgb(19, 138, 73); position: relative;">
+    <div style="position: absolute; top: 20px; left: 30px; background: rgb(44, 42, 38); padding: 10px;">
+        I'm absolutely positioned
+    </div>
+</div> -->
+<!-- <div style="width: 300px; height: 200px; background: lightblue; position: relative;">
+    <p>This is some text inside the box.</p>
+    <div style="position: absolute; top: 50px; left: 50px; background: red; color: white; padding: 10px;">
+        I overlap!
+    </div>
+</div> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Position Absolute Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .demo-container {
+      display: flex;
+      gap: 40px;
+    }
+
+    .parent {
+      width: 300px;
+      height: 200px;
+      border: 2px dashed gray;
+      background: #f0f8ff;
+      position: static; /* default */
+    }
+
+    .parent-relative {
+      width: 300px;
+      height: 200px;
+      border: 2px dashed gray;
+      background: #f0f8ff;
+      position: relative; /* important difference */
+    }
+
+    .absolute-box {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      background: orange;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<!--
+    What Happens:
+
+Left box (Parent = static)
+
+The orange box ignores the dashed box.
+
+It is placed relative to the whole page (body) → so it likely overlaps the text above.
+
+Right box (Parent = relative)
+
+The orange box is now placed inside the dashed box, offset 20px from top and 30px from left.
+
+This happens because the parent is a positioned ancestor.
+
+👉 This makes it super clear why we usually add position: relative; on a 
+parent when we want absolute children to align inside it.
+-->
+  <h1>Position: Absolute Demo</h1>
+  <p>Compare how the orange box is positioned with and without a positioned ancestor.</p>
+
+  <div class="demo-container">
+
+    <!-- Case 1: No Positioned Parent -->
+    <div class="parent">
+      <p><b>Parent (static)</b></p>
+      <div class="absolute-box">Absolute Box</div>
+    </div>
+
+    <!-- Case 2: With Positioned Parent -->
+    <div class="parent-relative">
+      <p><b>Parent (relative)</b></p>
+      <div class="absolute-box">Absolute Box</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CSS Position — Deep Dive Demo</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root{
+    --blue:#005AA5;
+    --orange:#FF8B00;
+    --muted:#666;
+    --demo-bg:#f7fbfd;
+  }
+  body { font-family: Inter, system-ui, Arial; line-height:1.45; margin:0; padding:24px; background:var(--demo-bg); color:#111; }
+  h1 { font-size:1.6rem; margin:0 0 18px; color:var(--blue); }
+  p.lead { margin:0 0 22px; color:var(--muted); }
+
+  .grid { display:flex; gap:24px; flex-wrap:wrap; }
+  .card { background:#fff; padding:16px; border-radius:10px; box-shadow:0 6px 18px rgba(10,20,30,0.06); flex:1 1 320px; min-width:300px; }
+
+  /* Demo 1: absolute vs parent positioning */
+  .demo-row { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+  .parent, .parent-relative { width:320px; height:180px; border:2px dashed #cbd5e1; background:#f0f8ff; position:static; padding:10px; box-sizing:border-box; }
+  .parent-relative { position:relative; }
+  .absolute-box { position:absolute; top:20px; left:30px; background:var(--orange); color:white; padding:8px 12px; border-radius:6px; font-weight:600; }
+
+  /* Demo 2: centering with absolute + transform */
+  .center-parent { position:relative; width:320px; height:180px; background:#fff8ea; border:2px solid #ffe6c7; display:flex; align-items:center; justify-content:center; }
+  .center-child { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--blue); color:white; padding:8px 12px; border-radius:6px; }
+
+  /* Demo 3: fixed quirks */
+  .fixed-box { position:fixed; top:20px; right:20px; background:rgba(0,0,0,0.85); color:#fff; padding:8px 12px; border-radius:8px; z-index:9999; }
+  .transform-wrapper { transform:translateZ(0); } /* creates containing block for fixed in modern browsers */
+  .demo-scroll { height:700px; background:linear-gradient(#fff,#e8f6ff); padding:16px; margin-top:12px; }
+
+  /* Demo 4: sticky example */
+  .big-list { height:420px; overflow:auto; border:1px solid #e6eef7; padding:12px; }
+  .sticky-header { position:sticky; top:0; background:#fff; padding:10px; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,0.04); }
+
+  /* Demo 5: stacking context */
+  .overlap { position:relative; height:220px; border-radius:8px; background:linear-gradient(180deg,#fff,#f4fbff); padding:14px; }
+  .box { width:120px; height:120px; position:absolute; top:40px; left:40px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; border-radius:8px; }
+  .box.a { background:#2b9cff; z-index:1; transform:translateZ(0); } /* creates stacking context */
+  .box.b { background:#ff7a3d; left:80px; top:10px; z-index:5; }
+  .box.c { background:#6d6dff; left:140px; top:60px; z-index:3; opacity:0.95; }
+
+  /* Demo 6: animation performance */
+  .anim-row { display:flex; gap:20px; align-items:center; justify-content:space-around; margin-top:12px; }
+  .anim-box { width:120px; height:120px; background:#fff; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1px solid #e6eef7; }
+  .moving-top { position:relative; left:0; transition:left 0.45s linear; }
+  .moving-transform { transform: translateX(0); transition:transform 0.45s linear; }
+  .btn { border:0; background:var(--blue); color:white; padding:8px 12px; border-radius:6px; cursor:pointer; }
+
+  /* helper */
+  pre { background:#0b1220; color:#dbeafe; padding:12px; border-radius:6px; overflow:auto; font-size:13px; }
+  .note { font-size:13px; color:#1f2937; margin-top:8px; }
+</style>
+</head>
+<body>
+
+  <h1>CSS `position` — deep dive</h1>
+  <p class="lead">Play with these demos to see how different positioning rules behave. Copy any demo into its own file if you like.</p>
+
+  <div class="grid">
+    <!-- Demo 1 -->
+    <div class="card">
+      <h3>1) `absolute` — with and without a positioned ancestor</h3>
+      <p class="note">If the parent is not positioned, the absolute child uses the page as containing block. If the parent is positioned (e.g. `position:relative`), the child is positioned to that parent.</p>
+
+      <div class="demo-row" style="margin-top:12px;">
+        <div>
+          <strong>No positioned ancestor</strong>
+          <div class="parent">
+            <p style="margin:0;">Parent (static)</p>
+            <div class="absolute-box">Absolute</div>
+          </div>
+        </div>
+
+        <div>
+          <strong>With positioned ancestor</strong>
+          <div class="parent-relative">
+            <p style="margin:0;">Parent (position: relative)</p>
+            <div class="absolute-box">Absolute</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo 2 -->
+    <div class="card">
+      <h3>2) Centering an absolute child (reliable pattern)</h3>
+      <p class="note">Use `top:50% left:50%` then `transform:translate(-50%,-50%)` to perfectly center an absolutely positioned element.</p>
+
+      <div style="display:flex; gap:20px; align-items:center;">
+        <div class="center-parent">
+          <div class="center-child">Centered</div>
+        </div>
+
+        <div style="max-width:280px;">
+          <pre>&lt;div style="position:relative"&gt;
+  &lt;div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%)"&gt;Centered&lt;/div&gt;
+&lt;/div&gt;</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo 3 -->
+    <div class="card">
+      <h3>3) `fixed` — viewport placement & the transform quirk</h3>
+      <p class="note">Normally `position:fixed` attaches to the viewport. But if an ancestor creates a containing block (e.g. via `transform`), the fixed element can be scoped to that ancestor in modern browsers.</p>
+
+      <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
+        <div style="width:320px;">
+          <div style="background:#fff; border:1px dashed #dbeafe; padding:12px;">
+            <strong>No transform ancestor</strong>
+            <p style="margin:6px 0 10px; font-size:13px;">The black box is fixed to viewport (open, then scroll to see)</p>
+            <div class="demo-scroll">
+              <p>Scroll inside this long area — the black fixed box will stay at top-right of the whole viewport.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:320px;">
+          <div style="background:#fff; border:1px dashed #fce7d0; padding:12px;">
+            <strong>With transform ancestor</strong>
+            <p style="margin:6px 0 10px; font-size:13px;">This container has a transform; a fixed element inside may be confined to it.</p>
+            <div class="transform-wrapper" style="padding:8px; background:#fff;">
+              <div style="height:220px; overflow:auto; border:1px solid #f1f5f9; padding:8px;">
+                <p>Scroll; observe the fixed-ish box (if your browser scopes fixed to transform).</p>
+                <p style="height:400px; margin:0;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fixed-box" id="fixedBox">Fixed box</div>
+    </div>
+
+    <!-- Demo 4 -->
+    <div class="card">
+      <h3>4) `sticky` — in-flow until threshold</h3>
+      <p class="note">Use `position:sticky` with `top` to stick an element inside a scroll container or the page while its ancestor is visible.</p>
+
+      <div class="big-list">
+        <div class="sticky-header">Sticky header (top:0)</div>
+        <div style="padding:12px;">
+          <p style="margin:0 0 8px;">Scroll inside this box. The header will stick to the top while this container scrolls.</p>
+          <ul style="padding-left:20px; margin-top:8px;">
+            <script>
+              for(let i=1;i<=40;i++){ document.write(`<li>Item ${i}</li>`); }
+            </script>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo 5 -->
+    <div class="card">
+      <h3>5) Stacking context & z-index</h3>
+      <p class="note">A new stacking context isolates child z-index. Common creating factors: `position` with `z-index`, `opacity<1`, `transform`, `filter`, `isolation:isolate`, `will-change`, etc.</p>
+
+      <div class="overlap">
+        <div class="box a">A<br/>(transform)</div>
+        <div class="box b">B<br/>(z-index:5)</div>
+        <div class="box c">C<br/>(z-index:3)</div>
+        <p style="position:relative; margin-top:140px;">Box A declared a transform; it created its own stacking context so child stacking is localized.</p>
+      </div>
+    </div>
+
+    <!-- Demo 6 -->
+    <div class="card">
+      <h3>6) Animations: top/left vs transform</h3>
+      <p class="note">Animating `left/top` triggers layout work. Use `transform: translateX` for smooth GPU-accelerated motion.</p>
+
+      <div style="display:flex; gap:12px; align-items:center; justify-content:space-around;">
+        <div class="anim-box moving-top" id="animTop">top/left</div>
+        <div class="anim-box moving-transform" id="animTrans">transform</div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:12px;">
+        <button class="btn" onclick="moveTop()">Move (top/left)</button>
+        <button class="btn" onclick="moveTrans()">Move (transform)</button>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  // Demo 6 script (toggle movement)
+  let topMoved = false, transMoved = false;
+  function moveTop(){
+    topMoved = !topMoved;
+    const el = document.getElementById('animTop');
+    el.style.left = topMoved ? '120px' : '0px';
+  }
+  function moveTrans(){
+    transMoved = !transMoved;
+    const el = document.getElementById('animTrans');
+    el.style.transform = transMoved ? 'translateX(120px)' : 'translateX(0)';
+  }
+
+  // Demo 3: keep fixed box visible for demonstration (no-op)
+  // (you can remove #fixedBox to hide it)
+</script>
+
+</body>
+</html>

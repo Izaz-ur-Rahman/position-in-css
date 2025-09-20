@@ -1,0 +1,99 @@
+
+
+<!--
+CSS Flexbox (Introduction)
+✅ What is Flexbox?
+Flexbox (Flexible Box Layout) is a one-dimensional layout system. It arranges
+ items in a row (horizontal) or column (vertical), making it ideal for:
+
+Navigation bars
+
+Cards in a row
+
+Vertical centering
+
+Equal height columns
+
+🔑 Key Properties
+On the container (display: flex)
+display: flex; → Makes the element a flex container.
+
+flex-direction → Row (default) or column layout.
+
+justify-content → Align items horizontally.
+
+align-items → Align items vertically.
+
+gap → Adds space between flex items.
+
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: aqua;
+
+        }
+        .box1{
+            background-color: purple;
+          padding: 20px;
+          border: 3px dotted yellow;
+
+
+        }
+        .navbar1{
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background-color: yellow;
+        }
+        .navbar1 a {
+            color: rgb(49, 46, 46);
+            padding: 12px;
+            text-decoration: none;
+             
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar1">
+        <a href="#">Home </a>
+        <a href="#">about Us</a>
+        <a href="">Contact us</a>
+    </nav>
+
+    <section class="parent">
+        <div class="box1">box 1</div>
+        <div class="box2">box 2</div>
+        <div class="box3">box 3</div>
+        <div class="box4">box 4</div>
+    </section>
+        <section class="parent">
+        <div class="box1">box 1</div>
+        <div class="box2">box 2</div>
+        <div class="box3">box 3</div>
+        <div class="box4">box 4</div>
+    </section>    <section class="parent">
+        <div class="box1">box 1</div>
+        <div class="box2">box 2</div>
+        <div class="box3">box 3</div>
+        <div class="box4">box 4</div>
+    </section>    <section class="parent">
+        <div class="box1">box 1</div>
+        <div class="box2">box 2</div>
+        <div class="box3">box 3</div>
+        <div class="box4">box 4</div>
+    </section>
+</body>
+
+</html>

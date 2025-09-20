@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sticky vs Fixed Demo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    section {
+      height: 100vh;
+      padding: 20px;
+      border-bottom: 3px solid #ddd;
+    }
+
+    /* Fixed box */
+    .fixed-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #222;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 6px;
+    }
+
+    /* Sticky header */
+    .container {
+      height: 500px;
+      border: 2px dashed #ccc;
+      margin: 30px;
+      overflow: auto;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      background: #007BFF;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    .content {
+      height: 800px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fixed-box">I am FIXED → always visible</div>
+
+  <section>
+    <h2>Scroll Down</h2>
+    <p>The black box in the top-right corner is <strong>fixed</strong>.  
+    It always stays there, even when scrolling the page.</p>
+  </section>
+
+  <section>
+    <h2>Sticky Example</h2>
+    <div class="container">
+      <div class="sticky-header">I am STICKY inside this box</div>
+      <div class="content">
+        <p>Scroll inside this dashed container. The blue header will "stick" to the top of the container while scrolling, but will stop once the container ends.</p>
+        <p>Keep scrolling...</p>
+      </div>
+    </div>
+    <p>Notice: The sticky element respects the boundaries of its parent container. Once you scroll past the dashed box, the sticky header disappears, unlike fixed.</p>
+  </section>
+
+  <section>
+    <h2>More Content</h2>
+    <p>Keep scrolling to see that the <strong>fixed box</strong> is still there.</p>
+  </section>
+
+</body>
+</html>
